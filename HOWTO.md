@@ -1,5 +1,3 @@
-# HOWTO
-
 ## How to connect to the board
 
 ### Windows, using Putty / Kitty
