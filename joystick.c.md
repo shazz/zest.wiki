@@ -1,4 +1,3 @@
-````C
 /*
  * joystick.c - joystick thread (software part)
  *
@@ -25,8 +24,9 @@
 
 #include "config.h"
 
-#define JOY_LED_FILE "/sys/class/leds/led1/brightness"
+#define JOY_LED_FILE "/sys/class/leds/led0/brightness"
 
+extern volatile uint32_t *parmreg;
 extern volatile int thr_end;
 
 struct axis_state {
@@ -122,6 +122,7 @@ void * thread_joystick(void * arg) {
     {
         case JS_EVENT_BUTTON:
             printf("Button %u %s\n", event.number, event.value ? "pressed" : "released");
+            parmreg[4+122/32] = (parmreg[4+122/32] & ~(1<<122%32)) | (!event.value)<<(122%32);
             break;
         case JS_EVENT_AXIS:
             axis = get_axis_state(&event, axes);
@@ -142,4 +143,3 @@ void * thread_joystick(void * arg) {
 
   return NULL;
 }
-````
