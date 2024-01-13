@@ -1,4 +1,4 @@
-Ce bout de code remplace la souris et "marche" mais par exemple l'event "joystick à droite" n'existe que qu'apres un debounce, donc faut constamment revenir au centre et aller à droite. 
+Ce bout de code marche bien pour le joystick 1 (à tester avec Joust) mais pas avec le joystic 0 (interference souris?)
 
 ````C
 /*
@@ -110,6 +110,7 @@ void * thread_joystick(void * arg) {
   printf("Opening icode\n");
   device = "/dev/input/js0";
   js = open(device, O_RDONLY);
+  int joystick_nb = 5*1;
 
   if (js == -1) {
     perror("Could not open joystick");
@@ -125,24 +126,30 @@ void * thread_joystick(void * arg) {
     {
         case JS_EVENT_BUTTON:
             printf("Button %u %s\n", event.number, event.value ? "pressed" : "released");
-            parmreg[4+122/32] = (parmreg[4+122/32] & ~(1<<122%32)) | (!event.value)<<(122%32);
+            parmreg[4+(122+joystick_nb)/32] = (parmreg[4+(122+joystick_nb)/32] & ~(1<<(122+joystick_nb)%32)) | (!event.value)<<((122+joystick_nb)%32);
             break;
         case JS_EVENT_AXIS:
             axis = get_axis_state(&event, axes);
             if (axis < 3) {
                 printf("Axis %zu at (%6d, %6d)\n", axis, axes[axis].x, axes[axis].y);
                 if(axes[axis].x < 0){
-                    parmreg[4+120/32] = (parmreg[4+120/32] & ~(3<<120%32)) | 2<<(120%32);
+                    parmreg[4+(120+joystick_nb)/32] = (parmreg[4+(120+joystick_nb)/32] & ~(3<<(120+joystick_nb)%32)) | 2<<((120+joystick_nb)%32);
                 }
                 if(axes[axis].x > 0){
-                    parmreg[4+120/32] = (parmreg[4+120/32] & ~(3<<120%32)) | 1<<(120%32);
+                    parmreg[4+(120+joystick_nb)/32] = (parmreg[4+(120+joystick_nb)/32] & ~(3<<(120+joystick_nb)%32)) | 1<<((120+joystick_nb)%32);
                 }      
                 if(axes[axis].y < 0){
-                    parmreg[4+118/32] = (parmreg[4+118/32] & ~(3<<118%32)) | 2<<(118%32);
+                    parmreg[4+(118+joystick_nb)/32] = (parmreg[4+(118+joystick_nb)/32] & ~(3<<(118+joystick_nb)%32)) | 2<<((118+joystick_nb)%32);
                 }
                 if(axes[axis].y > 0){
-                    parmreg[4+118/32] = (parmreg[4+118/32] & ~(3<<118%32)) | 1<<(118%32);
+                    parmreg[4+(118+joystick_nb)/32] = (parmreg[4+(118+joystick_nb)/32] & ~(3<<(118+joystick_nb)%32)) | 1<<((118+joystick_nb)%32);
                 }   
+                if(axes[axis].x == 0){
+                    parmreg[4+(120+joystick_nb)/32] = (parmreg[4+(120+joystick_nb)/32] & ~(3<<(120+joystick_nb)%32)) | 3<<((120+joystick_nb)%32);
+                }
+                if(axes[axis].y == 0){
+                    parmreg[4+(118+joystick_nb)/32] = (parmreg[4+(118+joystick_nb)/32] & ~(3<<(118+joystick_nb)%32)) | 3<<((118+joystick_nb)%32);
+                }                
             }                       
 
             break;
