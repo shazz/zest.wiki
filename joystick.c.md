@@ -1,4 +1,6 @@
-Ce bout de code marche bien pour le joystick 1 (à tester avec Joust) mais pas avec le joystic 0 (interference souris?)
+Ce bout de code marche bien pour le joystick 1 (à tester avec Joust) mais pas avec le joystick 0 si la souris est "branchée" (interferences).
+Si j'active le `switch mouse_plugged` alors ca marche.
+
 
 ````C
 /*
