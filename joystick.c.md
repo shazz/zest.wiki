@@ -105,7 +105,7 @@ void * thread_joystick(void * arg) {
   joy_led_status(joyfd, 1);
 
   printf("Opening icode\n");
-  device = "/dev/input/event5";
+  device = "/dev/input/js0";
   js = open(device, O_RDONLY);
 
   if (js == -1) {
