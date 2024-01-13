@@ -1,3 +1,5 @@
+Ce bout de code remplace la souris et "marche" mais par exemple l'event "joystick à droite" n'existe que qu'apres un debounce, donc faut constamment revenir au centre et aller à droite. 
+
 ````C
 /*
  * joystick.c - joystick thread (software part)
