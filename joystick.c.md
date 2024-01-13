@@ -1,3 +1,4 @@
+````C
 /*
  * joystick.c - joystick thread (software part)
  *
@@ -143,3 +144,4 @@ void * thread_joystick(void * arg) {
 
   return NULL;
 }
+````
