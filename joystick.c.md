@@ -127,8 +127,22 @@ void * thread_joystick(void * arg) {
             break;
         case JS_EVENT_AXIS:
             axis = get_axis_state(&event, axes);
-            if (axis < 3)
+            if (axis < 3) {
                 printf("Axis %zu at (%6d, %6d)\n", axis, axes[axis].x, axes[axis].y);
+                if(axes[axis].x < 0){
+                    parmreg[4+120/32] = (parmreg[4+120/32] & ~(3<<120%32)) | 2<<(120%32);
+                }
+                if(axes[axis].x > 0){
+                    parmreg[4+120/32] = (parmreg[4+120/32] & ~(3<<120%32)) | 1<<(120%32);
+                }      
+                if(axes[axis].y < 0){
+                    parmreg[4+118/32] = (parmreg[4+118/32] & ~(3<<118%32)) | 2<<(118%32);
+                }
+                if(axes[axis].y > 0){
+                    parmreg[4+118/32] = (parmreg[4+118/32] & ~(3<<118%32)) | 1<<(118%32);
+                }   
+            }                       
+
             break;
         default:
             /* Ignore init events. */
